@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Love ❤️</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <style>
 body{
@@ -133,12 +132,42 @@ Preparing something special for you... 💕
 <button onclick="yesAnswer()">YES 💖</button>
 <button id="noBtn" onmouseover="moveNo()">NO 😆</button>
 
-<h2>Kirim Pesan Untuk Aku 💌</h2>
-<input type="text" id="from_name" placeholder="Nama kamu">
+<form action="https://api.web3forms.com/submit" method="POST" id="loveForm">
+
+<input type="hidden" name="access_key" value="fc5bee0d-70ae-4200-a952-4a8d75078fb6">
+<input type="hidden" name="subject" value="Pesan Valentine Untukmu 💖">
+
+<input type="text" name="name" placeholder="Nama kamu" required>
 <br>
-<textarea id="message" rows="4" placeholder="Tulis pesan kamu di sini..."></textarea>
+
+<textarea name="message" rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
 <br>
-<button onclick="sendEmail()">Kirim Pesan ❤️</button>
+
+<button type="submit">Kirim Pesan ❤️</button>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+const form = document.getElementById("loveForm");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const formData = new FormData(form);
+  const response = await fetch(form.action, {
+    method: "POST",
+    body: formData
+  });
+  if (response.status === 200) {
+    result.innerHTML = "Pesan berhasil terkirim ke hatiku 💖";
+    form.reset();
+  } else {
+    result.innerHTML = "Oops... gagal kirim 😢";
+  }
+});
+</script>
 
 <audio id="bgMusic" loop>
   <source src="lagu.mp3" type="audio/mpeg">
@@ -146,7 +175,6 @@ Preparing something special for you... 💕
 </div>
 
 <script>
-emailjs.init("PUBLIC_KEY_KAMU");
 
 /* Setelah loading selesai tampilkan login */
 setTimeout(function(){
@@ -190,10 +218,7 @@ alert("Aku janji akan selalu jagain kamu ❤️");
 }
 
 function sendEmail(){
-emailjs.send("service_t3kixxt","template_cxy895b",{
-from_name: document.getElementById("from_name").value,
-message: document.getElementById("message").value,
-}).then(function(){
+then(function(){
 alert("Pesan sampai ke hatiku 💖");
 }, function(error){
 alert("Gagal kirim 😢");
